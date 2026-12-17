@@ -16,6 +16,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: the bounty accepts 1-140 characters; this line is 136.
+    assert 1 <= len(LINE) <= 140, len(LINE)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     entry = output_dir / "entry.txt"
